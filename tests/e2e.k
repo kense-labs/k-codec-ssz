@@ -12,5 +12,21 @@ fn main() {
     let rc_b = codec_ssz::decode_list(bad, lst);
     assert(rc_b == 2 && codec_ssz::ssz_diagnostic(rc_b) == "non_monotonic_offset");
     assert(lst.count == 2);
+
+    // Empty list, short buf, bad first offset, >16 count, out-of-bounds offset & diagnostic
+    var l2 = codec_ssz::SszList { .. };
+    let empty: u8[0] = [];
+    assert(codec_ssz::decode_list(empty, l2) == 0 && l2.count == 0);
+    let tiny: u8[2] = [1, 2];
+    assert(codec_ssz::decode_list(tiny, l2) == 1);
+    let bad_first: u8[4] = [2, 0, 0, 0];
+    assert(codec_ssz::decode_list(bad_first, l2) == 1);
+    var big: u8[>..] = [];
+    big.push(68);
+    for i in 67 { big.push(0); }
+    assert(codec_ssz::decode_list(big[..], l2) == 3);
+    let oob: u8[8] = [8, 0, 0, 0, 99, 0, 0, 0];
+    assert(codec_ssz::decode_list(oob, l2) == 3);
+    assert(codec_ssz::ssz_diagnostic(3) == "offset_out_of_bounds");
     print("E2E OK");
 }
