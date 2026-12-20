@@ -1,6 +1,6 @@
 # k-codec-ssz
 
-K0274 · 确定性序列化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0274 · 确定性序列化 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SSZ 确定性变长列表偏移表解码器，校验首偏移对齐、偏移单调非递减与越界检查。
 
@@ -11,7 +11,7 @@ SSZ 确定性变长列表偏移表解码器，校验首偏移对齐、偏移单�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import codec_ssz;`：
 
 ```sh
-k add kense-labs/k-codec-ssz --version "^0.1.0"
+k add kense-labs/k-codec-ssz --version "^0.1.1"
 k lock
 k audit
 ```
