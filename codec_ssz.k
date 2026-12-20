@@ -1,7 +1,7 @@
 namespace codec_ssz;
 
 import std;
-import .internal.core;
+import .internal.codec_ssz_core;
 
 struct SszList {
     count:   i64     = 0,
@@ -25,7 +25,7 @@ fn decode_list(buf: const u8[:], out: SszList&) -> i64 {
     if buf.len < 4 {
         return 1;
     }
-    let first_off = core::read_le_u32(buf, 0);
+    let first_off = codec_ssz_core::read_le_u32(buf, 0);
     if first_off < 4 || (first_off % 4) != 0 || first_off > buf.len {
         return 1;
     }
@@ -35,7 +35,7 @@ fn decode_list(buf: const u8[:], out: SszList&) -> i64 {
     }
     var prev = first_off;
     for i in count {
-        let off = core::read_le_u32(buf, i * 4);
+        let off = codec_ssz_core::read_le_u32(buf, i * 4);
         if off < prev {
             return 2;
         }

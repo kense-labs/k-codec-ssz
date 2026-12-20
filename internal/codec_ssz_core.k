@@ -1,4 +1,4 @@
-namespace core;
+namespace codec_ssz_core;
 
 import std;
 
