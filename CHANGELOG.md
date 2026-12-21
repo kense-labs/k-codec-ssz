@@ -2,6 +2,11 @@
 
 All notable changes to `k-codec-ssz` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `encode_list_offsets`, `list_element_slice`, `encode_u32`, `decode_u32`, `encode_u64`, and `decode_u64`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

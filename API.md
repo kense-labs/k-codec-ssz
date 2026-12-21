@@ -3,8 +3,14 @@
 建议导入名为 `codec_ssz`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-decode_list(input, options) -> Result
-ssz_diagnostic(error) -> Diagnostic
+decode_list(buf: const u8[:], out: SszList&) -> i64
+encode_list_offsets(lengths: const i64[:], out: u8[>..]&) -> bool
+list_element_slice(buf: const u8[:], lst: const SszList&, idx: i64) -> const u8[:]
+encode_u32(val: u32, out: u8[>..]&)
+decode_u32(buf: const u8[:], offset: i64, out: u32&) -> i64
+encode_u64(val: u64, out: u8[>..]&)
+decode_u64(buf: const u8[:], offset: i64, out: u64&) -> i64
+ssz_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |
