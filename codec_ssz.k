@@ -9,14 +9,14 @@ struct SszList {
     lengths: i64[16] = [0; 16],
 }
 
-fn ssz_diagnostic(rc: i64) -> const u8[:] {
+inline fn ssz_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_first_offset"; }
     if rc == 2 { return "non_monotonic_offset"; }
     return "offset_out_of_bounds";
 }
 
-fn decode_list(buf: const u8[:], out: SszList&) -> i64 {
+inline fn decode_list(buf: const u8[:], out: SszList&) -> i64 {
     var next = SszList { .. };
     if buf.len == 0 {
         out = next;
@@ -26,10 +26,10 @@ fn decode_list(buf: const u8[:], out: SszList&) -> i64 {
         return 1;
     }
     let first_off = codec_ssz_core::read_le_u32(buf, 0);
-    if first_off < 4 || (first_off % 4) != 0 || first_off > buf.len {
+    if first_off < 4 || (first_off & 3) != 0 || first_off > buf.len {
         return 1;
     }
-    let count = first_off / 4;
+    let count = first_off >> 2;
     if count > 16 {
         return 3;
     }
