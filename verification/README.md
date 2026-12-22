@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `5b135ffe4325ded8d798a6313179791f03f8c818`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a54c5ee3cf963250cb9496780289baa0882c0c0a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为SSZ 确定性变长列表偏移表解码器，校验首偏移对齐、偏移单调非递减与越界检查。
-- [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 5 个，为假的有 19 个。
+- [独立判据及枚举](model.k) 生成 26 个观察值，期望为真的有 7 个，为假的有 19 个。
 - 输入边界为覆盖 2 元素变长列表的合法偏移、首偏移错位、非单调偏移与越界偏移共 24 组样本。
-- 契约文件 SHA-256 为 `1d63e88e472babe7a1a7cf4420397f9dcda6451829ae63816714f203a6193146`。
+- 契约文件 SHA-256 为 `f5e1fdcd216848c347b4683b65f031dc1758d4e48dc9d454c4548cddd47a8f83`。
 
 ## 结果
 
 ```text
-states: 47 generated, 24 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=23 Evaluate=23
+states: 51 generated, 26 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=25 Evaluate=25
 VERDICT: PASS
-states: 49 generated, 25 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=24 Evaluate=24
+states: 53 generated, 27 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=26 Evaluate=26
 VERDICT: PASS
 ```
 
