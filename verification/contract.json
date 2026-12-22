@@ -4,5 +4,12 @@
   "mutant": [
     "if off < prev {",
     "if off < prev - 100 {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 26,
+    "prefix": 25,
+    "previousFull": 24,
+    "previousSource": "5b135ffe4325ded8d798a6313179791f03f8c818",
+    "preservedRowsSha256": "2bb9a3b40a6528343e625d8cf95ebb0ece1f0768fcde364ecb7d49cd68982041"
+  }
 }
